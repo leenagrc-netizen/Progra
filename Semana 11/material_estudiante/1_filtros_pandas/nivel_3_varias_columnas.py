@@ -17,11 +17,8 @@ from pathlib import Path
 ARCHIVO_CVS = Path(__file__).with_name("notas.csv")
 notas = pd.read_csv(ARCHIVO_CVS)
 
-# 1. Seleccione las columnas "nombre" y "examen" y proyecto guárdelas en la variable resultado
-filtro = ['nombre', 'examen', 'proyecto']
+filtro = ['nombre', 'examen']
 
 resultado = notas[filtro]
-
-# 2. Mire el resultado (esta línea ya está lista)
 
 print(resultado.head(3))

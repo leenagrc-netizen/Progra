@@ -18,8 +18,7 @@ ARCHIVO_CVS = Path(__file__).with_name("notas.csv")
 notas = pd.read_csv(ARCHIVO_CVS)
 
 # 1. Seleccione la columna "nombre" y guárdela en la variable nombres
-filtro = ['nombre', 'examen']
-nombres = notas[filtro]
+nombres = notas["nombre"]
 
 # 2. Mire el resultado (estas líneas ya están listas)
 print(nombres.head(3))
