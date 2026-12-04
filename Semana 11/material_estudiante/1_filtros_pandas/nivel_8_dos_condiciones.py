@@ -16,9 +16,14 @@ from nivel_6_columna_nueva import notas_con_promedio
 
 def en_riesgo(ruta, nota_maxima, asistencia_minima):
     """Estudiantes con promedio y asistencia bajos a la vez."""
-    notas = notas_con_promedio(ruta)    # cascada: nivel 6
-    # su código aquí
-    return notas
+    notas = notas_con_promedio(ruta)
+
+    resultado = notas[
+        (notas["promedio"] < nota_maxima) &
+        (notas["asistencia"] < asistencia_minima)
+    ]
+
+    return resultado
 
 
 if __name__ == "__main__":
