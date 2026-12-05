@@ -17,3 +17,12 @@ Compruebe: python verificar.py r4
 
 # Escriba TODO su código debajo de esta línea
 
+import pandas as pd
+from pathlib import Path
+
+RUTA = Path(__file__).parent / "nacimientos_defunciones.csv"
+datos = pd.read_csv(RUTA)
+
+dos_mil = datos[(datos["Año"] >= 2000) & (datos["Año"] <= 2009)]
+print("Tabla de los años 2000 a 2009:\n", dos_mil)
+

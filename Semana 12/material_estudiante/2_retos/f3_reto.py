@@ -4,7 +4,7 @@ Cargue el CSV en datos y cree:
   MI_ANIO              su año de nacimiento (número entre 1950 y 2024)
   desde_mi_anio        registros desde MI_ANIO en adelante (incluido)
   muchas_defunciones   registros con más de 25000 defunciones
-  registro_2020        el registro del año 2020
+  registro_de_mi_anio   el registro de MI_ANIO (una fila)
 
 Muestre cada tabla y su cantidad de filas.
 RESULTADO ESPERADO: muchas_defunciones tiene 5 filas.
@@ -18,3 +18,22 @@ Compruebe: python verificar.py r3
 
 # Escriba TODO su código debajo de esta línea
 
+import pandas as pd
+from pathlib import Path
+
+RUTA = Path(__file__).parent / "nacimientos_defunciones.csv"
+datos = pd.read_csv(RUTA)
+
+mi_anio= 2004
+filtro= datos['Año']>= mi_anio
+desde_mi_anio= datos[filtro]
+filtro= datos['Defunciones']> 25000
+muchas_defunciones= datos[filtro]
+
+
+
+print("Tabla desde mi año:\n", desde_mi_anio)
+print('Mi año es:', mi_anio)
+print("cantidad de filas desde mi año:", len(desde_mi_anio))
+print("tabla con muchas defunciones:\n", muchas_defunciones)
+print("cantidad de filas con muchas defunciones:", len(muchas_defunciones))
