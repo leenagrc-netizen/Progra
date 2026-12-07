@@ -23,6 +23,22 @@ from pathlib import Path
 RUTA = Path(__file__).parent / "nacimientos_defunciones.csv"
 datos = pd.read_csv(RUTA)
 
-dos_mil = datos[(datos["Año"] >= 2000) & (datos["Año"] <= 2009)]
-print("Tabla de los años 2000 a 2009:\n", dos_mil)
+filtro = datos["Año"].between(2000, 2009)
+dos_mil = datos[filtro]
+
+filtro = (datos["Nacimientos"] < 60000) and (datos["Defunciones"] > 25000)
+criticos = datos[filtro]
+
+filtro = (datos["Año"] < 1955) or (datos["Año"] > 2020)
+orillas = datos[filtro]
+
+filtro = (datos["Año"] >= 2000) and datos["Nacimientos"].between(70000, 75000)
+intermedios = datos[filtro]
+
+print(len(criticos), "filas en criticos")
+print(len(orillas), "filas en orillas")
+print("Tabla de los años del 2000 al 2009:\n", dos_mil)
+print("Tabla de los años críticos:\n", criticos)
+print("Tabla de los años en las orillas:\n", orillas)
+print("Tabla de los años intermedios:\n", intermedios)
 
