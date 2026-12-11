@@ -19,3 +19,44 @@ Compruebe: python verificar.py r5
 
 # Escriba TODO su código debajo de esta línea
 
+
+import pandas as pd
+from pathlib import Path
+
+# Cargar CSV
+RUTA = Path(__file__).parent / "nacimientos_defunciones.csv"
+datos = pd.read_csv(RUTA)
+
+# Crear columna Razon
+datos["Razon"] = datos["Nacimientos"] / datos["Defunciones"]
+
+# Filtrar filas con Razon menor que 2
+pocos = datos.loc[
+    datos["Razon"] < 2,
+    ["Año", "Razon"]
+]
+
+# Top 5 años con más nacimientos
+top5 = datos.sort_values(
+    "Nacimientos",
+    ascending=False
+)[["Año", "Nacimientos"]].head(5)
+
+# Calcular el saldo de nacimientos menos defunciones
+saldo = datos["Nacimientos"] - datos["Defunciones"]
+
+# Encontrar el año con el menor saldo
+anio_menor_saldo = datos.loc[saldo.idxmin(), "Año"]
+
+
+# Mostrar resultados
+print("\n--- POCOS (Razón menor que 2) ---")
+print(pocos)
+
+print("\n--- TOP 5 AÑOS CON MÁS NACIMIENTOS ---")
+print(top5)
+
+print("\n--- AÑO CON MENOR SALDO ---")
+print(anio_menor_saldo)
+
+print("\nCantidad de filas en pocos:", len(pocos))
