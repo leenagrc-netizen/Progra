@@ -43,3 +43,20 @@ Compruebe: python verificar.py analisis
 """
 
 # Escriba TODO su código debajo de esta línea
+
+
+def resumen(df):
+     resumen = {
+          "anios" : len(df),
+          "total_nacimientos" : int(df['Nacimientos'].sum()),
+          "total_defunciones" : int(df['Defunciones'].sum()),
+          "promedio_nacimientos" : float(df['Nacimientos'].mean())
+     
+     }
+     return resumen
+     
+     
+if __name__ == "__main__":
+     from datos import preparar_datos
+     df = preparar_datos()
+     print("Resumen de los datos:\n", resumen(df))
