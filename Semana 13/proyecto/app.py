@@ -25,7 +25,7 @@ PASOS
           avise y vuelva al menú (try/except ValueError).
        d. Si la opción no existe, avise.
 
-  4. Llame a main() dentro de  if __name__ == "__main__":
+  4. Llame a main() dentro de  if _ _name__ == "__main__":
 
 Ejecute:  python proyecto/app.py
 Compruebe: python verificar.py app
@@ -35,8 +35,8 @@ Compruebe: python verificar.py app
 
 # Escriba TODO su código debajo de esta línea
 from datos import preparar_datos
-from analisis import(resumen, filtrar_periodo)
 
+from analisis import (anios_saldo_menor, resumen, filtrar_periodo, promedios)
 
 
 def main():
@@ -58,20 +58,21 @@ def main():
          opcion = input("Ingrese una opción: ")
          
          if opcion == "1":
-            data = resumen(df)
+            data = resumen(df,)
             for indicador, valor in data.items():
-               print(f"Indicador: {indicador} : {valor:,.0f}")
+               print(f"Indicador {indicador}: {valor:,.0f}")   
          elif opcion == "2":
-               try:
-                  inicio = int(input("Ingrese el año inicial: "))
-                  fin = int(input("Ingrese el año final: "))
-                  periodo = filtrar_periodo(df, inicio, fin)
-                  print(f"Datos del periodo {inicio} - {fin}:\n", periodo)
-                  
+            try:
+               inicio = int(input("Ingrese el año inicial: "))
+               fin = int(input("Ingrese el año final: "))
+            except ValueError:
+               print("Por favor, ingrese un número válido para los años.")
+               continue
+            print(filtrar_periodo(df, inicio, fin))
          elif opcion == "3":
             pass
          elif opcion == "4":
-            pass        
+            print(promedios(df))
          elif opcion == "5":
             pass
          elif opcion == "6":

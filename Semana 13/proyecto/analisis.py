@@ -30,7 +30,7 @@ RETOS
        - No modifique la tabla recibida.
        - Debe funcionar con cualquier tabla de este formato.
        - No puede repetir una función que ya existe en el proyecto.
-
+          calcule Años con saldo menor que un límite dinamico
 PRUEBAS
   6. Al final, dentro de  if __name__ == "__main__":
        - Pida la tabla a datos.py (importe preparar_datos). Si es None, no siga.
@@ -54,9 +54,28 @@ def resumen(df):
      
      }
      return resumen
-     
-     
+def filtrar_periodo(df, inicio, fin):
+     filtro = (df["Año"] >= inicio) & (df["Año"] <= fin)
+     return df.loc[filtro]
+
+def promedios(df):
+     promedios = {
+          "Anio con mas nacimientos": int(df.loc[df['Nacimientos'].idxmax(), 'Año']),
+          "Anio con mas defunciones": int(df.loc[df['Defunciones'].idxmax(), 'Año']),
+          "Anio con menos nacimientos": int(df.loc[df['Nacimientos'].idxmin(), 'Año']),
+          "Anio con menos defunciones": int(df.loc[df['Defunciones'].idxmin(), 'Año'])
+     }
+     return promedios
+
+def anios_saldo_menor(df, limite):
+     filtro = df[df['Saldo'] < limite]
+     return filtro[['Año', 'Saldo']]
+
+
+
 if __name__ == "__main__":
      from datos import preparar_datos
      df = preparar_datos()
      print("Resumen de los datos:\n", resumen(df))
+     print(promedios(df))
+     print(anios_saldo_menor)
