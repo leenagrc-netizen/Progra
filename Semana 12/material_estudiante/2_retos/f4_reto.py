@@ -32,7 +32,7 @@ criticos = datos[filtro]
 filtro = (datos["Año"] < 1955) or (datos["Año"] > 2020)
 orillas = datos[filtro]
 
-filtro = (datos["Año"] >= 2000) and datos["Nacimientos"].between(70000, 75000)
+filtro = (datos["Año"] >= 2000) and (datos["Nacimientos"].between(70000, 75000))
 intermedios = datos[filtro]
 
 print(len(criticos), "filas en criticos")
