@@ -60,22 +60,34 @@ def filtrar_periodo(df, inicio, fin):
 
 def promedios(df):
      promedios = {
-          "Anio con mas nacimientos": int(df.loc[df['Nacimientos'].idxmax(), 'Año']),
-          "Anio con mas defunciones": int(df.loc[df['Defunciones'].idxmax(), 'Año']),
-          "Anio con menos nacimientos": int(df.loc[df['Nacimientos'].idxmin(), 'Año']),
-          "Anio con menos defunciones": int(df.loc[df['Defunciones'].idxmin(), 'Año'])
+          "Año con mas nacimientos": int(df.loc[df['Nacimientos'].idxmax(), 'Año']),
+          "Año con mas defunciones": int(df.loc[df['Defunciones'].idxmax(), 'Año']),
+          "Año con menos nacimientos": int(df.loc[df['Nacimientos'].idxmin(), 'Año']),
+          "Año con menos defunciones": int(df.loc[df['Defunciones'].idxmin(), 'Año'])
      }
      return promedios
 
-def anios_saldo_menor(df, limite):
+
+
+def menor_limite (df, limite):
      filtro = df[df['Saldo'] < limite]
      return filtro[['Año', 'Saldo']]
 
+def comparar_anios(df, anio1, anio2):
+    datos = df[df["Año"].isin([anio1, anio2])]
 
+    if len(datos) < 2:
+        return {"error": "Años no encontrados"}
+
+    return {
+        "mayor_nacimientos": int(datos.loc[datos["Nacimientos"].idxmax(), "Año"]),
+        "mayor_defunciones": int(datos.loc[datos["Defunciones"].idxmax(), "Año"])
+    }
 
 if __name__ == "__main__":
      from datos import preparar_datos
      df = preparar_datos()
-     print("Resumen de los datos:\n", resumen(df))
-     print(promedios(df))
-     print(anios_saldo_menor)
+     anio1 = int(input("Ingrese el primer año: "))
+     anio2 = int(input("Ingrese el segundo año: "))
+
+     print(comparar_anios(df, anio1, anio2))

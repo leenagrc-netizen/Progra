@@ -36,7 +36,8 @@ Compruebe: python verificar.py app
 # Escriba TODO su código debajo de esta línea
 from datos import preparar_datos
 
-from analisis import (anios_saldo_menor, resumen, filtrar_periodo, promedios)
+from analisis import (comparar_anios, resumen, filtrar_periodo, promedios, menor_limite)
+from graficos import graficar_tendencias
 
 
 def main():
@@ -70,13 +71,18 @@ def main():
                continue
             print(filtrar_periodo(df, inicio, fin))
          elif opcion == "3":
-            pass
+            try:
+               limite = int(input("Ingrese el límite de saldo: "))
+            except ValueError:
+               print("Por favor, ingrese un número válido para el límite.")
+               continue
+            print(menor_limite(df, limite))
          elif opcion == "4":
             print(promedios(df))
          elif opcion == "5":
-            pass
+            print(comparar_anios(df))
          elif opcion == "6":
-            pass
+            print(graficar_tendencias(df))
          elif opcion == "7":
             pass
          elif opcion == "0":
