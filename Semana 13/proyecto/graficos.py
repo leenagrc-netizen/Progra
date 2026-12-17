@@ -50,6 +50,19 @@ def graficar_tendencias(df):
                 figsize=(10, 6))
   return grafico
 
+def graficar_periodo(df):
+    inicio = int(input("Año inicial: "))
+    fin = int(input("Año final: "))
+
+    periodo = df[(df["Año"] >= inicio) & (df["Año"] <= fin)]
+
+    if periodo.empty:
+        print("No hay datos para ese período.")
+        return
+
+    return periodo.plot(x="Año", y=["Nacimientos", "Defunciones"],
+                        title=f"Nacimientos y defunciones ({inicio}-{fin})",
+                        xlabel="Año", ylabel="Cantidad", figsize=(10, 6))
 
 if __name__ == "__main__":
     from datos import preparar_datos

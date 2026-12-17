@@ -37,7 +37,7 @@ Compruebe: python verificar.py app
 from datos import preparar_datos
 
 from analisis import (comparar_anios, resumen, filtrar_periodo, promedios, menor_limite)
-from graficos import graficar_tendencias
+from graficos import (graficar_tendencias, graficar_periodo)
 
 
 def main():
@@ -80,11 +80,14 @@ def main():
          elif opcion == "4":
             print(promedios(df))
          elif opcion == "5":
-            print(comparar_anios(df))
+            anio1 = int(input("Ingrese el primer año: "))
+            anio2 = int(input("Ingrese el segundo año: "))
+
+            print(comparar_anios(df, anio1, anio2)) 
          elif opcion == "6":
             print(graficar_tendencias(df))
          elif opcion == "7":
-            pass
+            print(graficar_periodo(df))
          elif opcion == "0":
             input("Saliendo del programa... Presione Enter para continuar")
             break
