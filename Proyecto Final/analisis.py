@@ -64,11 +64,6 @@ if __name__ == "__main__":
         if "Unnamed: 0" in df.columns:
             df = df.drop(columns=["Unnamed: 0"])
 
-        print("\n--- EXPLORACIÓN DE DATOS ---")
-        print(explorar_datos(df))
-
-
-
         print("\n--- SALARIOS MENORES A 50000 USD ---")
         print(menor_limite(df, 50000))
 
